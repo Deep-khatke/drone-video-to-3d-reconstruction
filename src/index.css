@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --void: #0a0d10;
+  --panel: #10151a;
+  --panel-raised: #171e25;
+  --line: #232c34;
+  --line-bright: #34424d;
+  --text: #e8edf0;
+  --muted: #7c8a96;
+  --muted-dim: #4c5861;
+
+  --amber: #ffb020;
+  --amber-dim: #7a5a1e;
+
+  --cat-vehicle: #4fc3f7;
+  --cat-building: #b0bec5;
+  --cat-person: #ff6b6b;
+  --cat-vegetation: #7cb342;
+
+  --ok: #4ade80;
+  --warn: #ffb020;
+  --err: #f87171;
+}
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', ui-sans-serif, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--text);
+  font-family: 'Inter', ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--amber-dim);
+  color: var(--text);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-bright); border-radius: 0; }
+
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.viewer-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.status-dot-live {
+  animation: blink-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.progress-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,176,32,0.35), transparent);
+  animation: sweep 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot-live, .progress-sweep::after { animation: none; }
+}
