@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import * as THREE from 'three';
 import { Header } from '../Header';
 import { Sidebar } from '../Sidebar';
 import { Viewer3D } from '../viewer/Viewer3D';
 import { ObjectPanel } from '../ObjectPanel';
 import { StatusBar } from '../StatusBar';
+import { MeasurePanel } from '../layers/MeasurePanel';
 import type { AnalyticsResponse, SemanticCategory, SemanticObject } from '../../types';
 
 interface Props {
@@ -21,6 +23,15 @@ export function DigitalTwin({ projectName, demoMode, modelUrl, objects, analytic
     () => new Set(ALL_CATEGORIES.filter((c) => c !== 'Person')) // matches Section 5 mockup default (☐ People)
   );
   const [selected, setSelected] = useState<SemanticObject | null>(null);
+  const [measuring, setMeasuring] = useState(false);
+  const [measurePts, setMeasurePts] = useState<THREE.Vector3[]>([]);
+
+  const lastDistanceUnits =
+    measurePts.length === 2 ? measurePts[0].distanceTo(measurePts[1]) : null;
+
+  const handleMeasurePoint = (p: THREE.Vector3) => {
+    setMeasurePts((prev) => (prev.length >= 2 ? [p] : [...prev, p]));
+  };
 
   const toggleCategory = (cat: SemanticCategory) => {
     setVisibleCategories((prev) => {
@@ -49,8 +60,18 @@ export function DigitalTwin({ projectName, demoMode, modelUrl, objects, analytic
             visibleCategories={visibleCategories}
             selectedId={selected?.id ?? null}
             onSelect={setSelected}
+            measuring={measuring}
+            onMeasurePoint={handleMeasurePoint}
           />
           <ObjectPanel object={selected} onClose={() => setSelected(null)} />
+          {modelUrl && (
+            <MeasurePanel
+              analytics={analytics}
+              measuring={measuring}
+              onToggleMeasure={() => { setMeasuring((m) => !m); setMeasurePts([]); }}
+              lastDistanceUnits={lastDistanceUnits}
+            />
+          )}
         </main>
       </div>
 

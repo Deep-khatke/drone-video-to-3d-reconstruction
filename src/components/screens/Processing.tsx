@@ -1,8 +1,10 @@
-import { STAGE_LABEL, STAGE_ORDER, type ProcessingStage, type StageState } from '../../types';
+import { STAGE_LABEL, STAGE_ORDER, type CaptureQuality, type ProcessingStage, type StageState } from '../../types';
+import { CaptureQualityCard } from './CaptureQualityCard';
 
 interface Props {
   currentStage: ProcessingStage;
   failed?: { title: string; detail: string; cause?: string; suggestion?: string };
+  capture?: CaptureQuality | null;
 }
 
 function stateFor(stage: ProcessingStage, current: ProcessingStage, failed: boolean): StageState {
@@ -28,7 +30,7 @@ const COLOR: Record<StageState, string> = {
   failed: 'text-[var(--err)]',
 };
 
-export function Processing({ currentStage, failed }: Props) {
+export function Processing({ currentStage, failed, capture }: Props) {
   const isFailed = !!failed;
 
   return (
@@ -63,6 +65,8 @@ export function Processing({ currentStage, failed }: Props) {
             <div className="progress-sweep absolute inset-0" />
           </div>
         )}
+
+        {capture && <CaptureQualityCard capture={capture} />}
 
         {isFailed && failed && (
           <div className="mt-6 border border-[var(--err)]/40 bg-[var(--err)]/5 rounded-sm p-5">

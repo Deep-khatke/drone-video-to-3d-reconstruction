@@ -11,6 +11,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export interface ModelInfoResponse {
+  project_id: string;
+  model_url: string | null; // backend-relative, e.g. /api/projects/x/model/file
+  format: string;
+  available: boolean;
+}
+
 export const api = {
   createProject(name: string) {
     return request<{ project_id: string }>('/projects', {
@@ -37,13 +44,21 @@ export const api = {
   getStatus(projectId: string) {
     return request<ProjectStatusResponse>(`/projects/${projectId}/status`);
   },
-  getModelUrl(projectId: string) {
-    return `${BASE_URL}/projects/${projectId}/model`;
+  // Returns model metadata; model_url points at the binary .glb endpoint.
+  getModelInfo(projectId: string) {
+    return request<ModelInfoResponse>(`/projects/${projectId}/model`);
+  },
+  // Absolute URL the Three.js loader can fetch directly.
+  modelFileUrl(projectId: string) {
+    return `${BASE_URL}/projects/${projectId}/model/file`;
   },
   getSemantic(projectId: string) {
     return request<SemanticObject[]>(`/projects/${projectId}/semantic`);
   },
   getAnalytics(projectId: string) {
     return request<AnalyticsResponse>(`/projects/${projectId}/analytics`);
+  },
+  getCapture(projectId: string) {
+    return request<import('../types').CaptureQuality>(`/projects/${projectId}/capture`);
   },
 };

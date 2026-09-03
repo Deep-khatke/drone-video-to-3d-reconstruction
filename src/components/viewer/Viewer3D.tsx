@@ -13,6 +13,8 @@ interface Props {
   visibleCategories: Set<SemanticCategory>;
   selectedId: string | null;
   onSelect: (obj: SemanticObject) => void;
+  measuring?: boolean;
+  onMeasurePoint?: (p: THREE.Vector3) => void;
 }
 
 const DEFAULT_CAMERA: [number, number, number] = [11, 9, 12];
@@ -26,7 +28,7 @@ function Loader() {
   );
 }
 
-export function Viewer3D({ modelUrl, objects, visibleCategories, selectedId, onSelect }: Props) {
+export function Viewer3D({ modelUrl, objects, visibleCategories, selectedId, onSelect, measuring, onMeasurePoint }: Props) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -79,7 +81,16 @@ export function Viewer3D({ modelUrl, objects, visibleCategories, selectedId, onS
 
         <Suspense fallback={<Loader />}>
           {modelUrl ? (
-            <GLBModel url={modelUrl} onFramed={handleFramed} />
+            <group
+              onPointerDown={(e) => {
+                if (measuring && onMeasurePoint) {
+                  e.stopPropagation();
+                  onMeasurePoint(e.point.clone());
+                }
+              }}
+            >
+              <GLBModel url={modelUrl} onFramed={handleFramed} />
+            </group>
           ) : (
             <DemoScene
               objects={objects}

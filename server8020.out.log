@@ -1,0 +1,1 @@
+2026-09-01 22:52:53,136 [INFO] backend.main: DRISHTI-3D backend starting. Mock config: {'use_mock_vision': True, 'use_mock_reconstruction': True, 'use_mock_ai': True, 'use_mock_analytics': True, 'data_dir': 'D:\\Swayam\\Sih\\k26\\repo_clone\\data', 'demo_project_id': 'demo_001'}

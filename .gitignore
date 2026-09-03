@@ -1,3 +1,29 @@
 node_modules
 dist
 .env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.venv311/
+venv/
+*.egg-info/
+
+# Model weights (downloaded on demand)
+*.pt
+
+# Runtime project working dirs (keep the committed demo_001 dataset).
+data/projects/proj_*/
+data/projects/real_recon_001/
+data/projects/taj_dense/
+data/projects/taj_full/
+data/projects/_masktest/
+data/multiview/
+
+# COLMAP CUDA binary (large, downloaded via scripts) + databases.
+tools/colmap-cuda/
+tools/*.zip
+*.db

@@ -63,6 +63,44 @@ export interface SemanticObject {
 }
 
 // ---- Analytics schema (Section 19) ----
+export interface MetricScale {
+  metres_per_unit: number;
+  rms_error_m: number;
+  is_synthetic_gps: boolean;
+  anchor_lat: number | null;
+  anchor_lon: number | null;
+  anchor_alt: number | null;
+}
+
+export interface ConfidenceSummary {
+  overall_confidence: number;
+  coverage_score: number;
+  high_conf_fraction: number;
+  medium_conf_fraction: number;
+  low_conf_fraction: number;
+  weak_region_count: number;
+  notes: string;
+}
+
+export interface DynamicMaskingSummary {
+  dynamic_detections: number;
+  images_masked: number;
+  total_images: number;
+  mean_masked_fraction: number;
+}
+
+export interface CaptureQuality {
+  verdict: 'GO' | 'MARGINAL' | 'NO_GO' | string;
+  score: number;
+  sharpness_score: number;
+  exposure_consistency: number;
+  overlap_score: number;
+  motion_pattern: string;
+  coverage_estimate_deg: number;
+  recommendations: string[];
+  processing_time_s?: number;
+}
+
 export interface AnalyticsResponse {
   input_images: number;
   registered_images: number;
@@ -76,6 +114,10 @@ export interface AnalyticsResponse {
   vegetation: number;
   average_detection_confidence: number; // 0..1
   processing_time_seconds?: number;
+  // SIH 26158 differentiators
+  metric_scale?: MetricScale | null;
+  confidence?: ConfidenceSummary | null;
+  dynamic_masking?: DynamicMaskingSummary | null;
 }
 
 export interface Project {

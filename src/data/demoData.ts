@@ -20,6 +20,29 @@ export const DEMO_ANALYTICS: AnalyticsResponse = {
   vegetation: 16,
   average_detection_confidence: 0.87,
   processing_time_seconds: 642,
+  metric_scale: {
+    metres_per_unit: 2.418,
+    rms_error_m: 0.62,
+    is_synthetic_gps: false,
+    anchor_lat: 27.1751,
+    anchor_lon: 78.0421,
+    anchor_alt: 168.0,
+  },
+  confidence: {
+    overall_confidence: 0.88,
+    coverage_score: 0.79,
+    high_conf_fraction: 0.71,
+    medium_conf_fraction: 0.2,
+    low_conf_fraction: 0.09,
+    weak_region_count: 3,
+    notes: '71% of the model is high-confidence; 3 weak regions flagged as unreliable rather than hallucinated.',
+  },
+  dynamic_masking: {
+    dynamic_detections: 42,
+    images_masked: 61,
+    total_images: 176,
+    mean_masked_fraction: 0.048,
+  },
 };
 
 // Positions correspond to the procedural DemoScene layout so that clicking

@@ -7,12 +7,14 @@ interface Props {
 export function Upload({ onVideoReady }: Props) {
   const [dragging, setDragging] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFiles = useCallback((files: FileList | null) => {
-    const file = files?.[0];
-    if (!file) return;
-    setFileName(file.name);
+    const f = files?.[0];
+    if (!f) return;
+    setFileName(f.name);
+    setFile(f);
   }, []);
 
   return (
@@ -62,8 +64,8 @@ export function Upload({ onVideoReady }: Props) {
             SKIP — USE DEMO PROJECT
           </button>
           <button
-            disabled={!fileName}
-            onClick={() => onVideoReady(null)}
+            disabled={!file}
+            onClick={() => onVideoReady(file)}
             className="px-6 py-2.5 bg-[var(--amber)] text-black font-semibold text-sm disabled:opacity-30 disabled:cursor-not-allowed hover:brightness-110 transition"
           >
             Generate Digital Twin →
